@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to read this chart</title>
+<link rel="icon" href="/icon.svg">
+<style>
+@font-face{font-family:Mont;font-weight:500;src:url(/fonts/m5.ttf)}
+@font-face{font-family:Mont;font-weight:800;src:url(/fonts/m8.ttf)}
+@font-face{font-family:Barl;font-weight:600;src:url(/fonts/b6.ttf)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1416);--ink:light-dark(#221418,#f4ebed);--soft:light-dark(#66555a,#bfaeb3);--line:light-dark(#dccfd3,#46343a);--tag:light-dark(#c9c9c9,#5b5054);--num:light-dark(#6e6e6e,#aaa0a3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Mont,Montserrat,system-ui,sans-serif}
+header{background:#541224;color:#fff;padding:26px 18px 24px}header>div,main{max-width:640px;margin:auto}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:0 0 8px}header p{margin:0}
+main{padding:22px 18px 48px}
+h2{font-size:24px;line-height:1.15;font-weight:800;margin:38px 0 8px}p{margin:0 0 12px}
+b{font-weight:800}
+.chart{border:1px solid var(--line);border-radius:12px;padding:16px 12px 6px}
+.flow{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px;padding-left:24px}
+.pill{font:800 12px/1 Mont,sans-serif;padding:5px 7px;border-radius:5px;background:#c9c9c9;color:#111}.pill.c{background:#111;color:#fff;box-shadow:0 0 0 1px #777}.pill.i{background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+.ln{display:flex;align-items:flex-end;margin:0 0 12px;font:600 18px/1.2 Barl,'Arial Narrow',sans-serif;text-transform:uppercase}
+.n{width:24px;flex:none;color:var(--num)}.g{background:var(--tag);padding:0 4px;margin-right:6px;white-space:nowrap;text-transform:none}
+.w{display:inline-flex;white-space:nowrap;flex-direction:column;margin-right:5px}.ch{display:flex;align-items:center;gap:3px;font:800 17px/1.3 Mont,sans-serif;text-transform:none;min-height:23px}
+.o{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 3px;border:1.5px solid;border-radius:99px;font:800 12px/1 Mont,sans-serif;flex:none}
+.o.b{min-width:46px;height:46px;font-size:25px;border-width:3px}
+.cnt{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-weight:800;font-size:38px;line-height:1}
+.bt{display:flex;gap:5px;margin:0 0 14px}.bt i{flex:1;max-width:58px;padding:9px 0;text-align:center;font-style:normal;font-weight:800;font-size:20px;background:#ffd84a;color:#2b0a13;border-radius:7px}.bt i:nth-child(4){margin-left:10px}
+dl{margin:0}dl div{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:start}dt,dd{margin:0}dt .g{font:600 21px/1.3 Barl,'Arial Narrow',sans-serif;display:inline-block}dt.k{font-weight:800;font-size:20px;display:flex;gap:4px;align-items:center}
+.s{color:var(--soft);font-size:15px}
+</style></head><body>
+<header><div><h1>How to read this chart</h1><p>If you can count, you can play it. Three things to know.</p></div></header>
+<main>
+<div class="chart" role="img" aria-label="A short sample chart with chords, circled beat counts, line numbers and gray navigation numbers">
+<div class="flow"><span class="pill i">INT</span><span class="pill">VS1</span><span class="pill c">CH1</span><span class="pill">VS2</span><span class="pill c">CH2</span></div>
+<div id="ex"></div></div>
+<p class="s" style="margin-top:8px">A short sample in 3/4 time.</p>
+
+<h2>1. The circle is how many beats</h2>
+<p>Play the chord on the word it sits over, and hold it for the number of beats in the circle. Then play the next chord.</p>
+<div class="cnt">G<span class="o b">6</span></div>
+<div class="bt" role="img" aria-label="Count one two three, one two three"><i>1</i><i>2</i><i>3</i><i>1</i><i>2</i><i>3</i></div>
+<p>So this is a plain G chord held for six beats. In 3/4 time, that's two bars. <b>It is not a G6 chord.</b></p>
+<p class="s">The time signature is at the bottom of the chart. In 6/8 and 12/8, count the quick beats: in 12/8, a 12 is one full bar.</p>
+
+<h2>2. Line numbers help you find your place</h2>
+<p>The plain numbers down the left edge count the lines on the page. They're for rehearsal: “Let's take it from line 4.”</p>
+<p><b>They don't tell you what to play next.</b> The gray boxes do that.</p>
+
+<h2>3. Gray boxes tell you when to play</h2>
+<p>Play the part marked (1), then find (2), then (3), and keep going up. You may have to jump back up the page.</p>
+<dl>
+<div><dt><span class="g">(INT)</span></dt><dd>The intro. Play it first.</dd></div>
+<div><dt><span class="g">(1)</span></dt><dd>Play this part next, after the intro.</dd></div>
+<div><dt><span class="g">(2,4)</span></dt><dd>Play it second, and come back to it fourth. Choruses often look like this.</dd></div>
+<div><dt><span class="g">(5-6)</span></dt><dd>Play it fifth and sixth: twice in a row.</dd></div>
+<div><dt><span class="g">(@4)</span></dt><dd>“At 4.” A tag or ending with this goes right after part 4. If it's a note, like “(@4) Band in,” do it when you reach part 4.</dd></div>
+<div><dt><span class="g">(@4 - 2X)</span></dt><dd>Same, but play it two times.</dd></div>
+</dl>
+<p style="margin-top:12px">The <b>Flow</b> row at the top shows the whole song in order: INT intro, VS verse, CH chorus, BR bridge, ITL interlude, END ending.</p>
+
+<h2>A few extras</h2>
+<dl>
+<div><dt class="k">G<span class="o">X</span></dt><dd>Hit the chord once and stop.</dd></div>
+<div><dt class="k">X<span class="o">2</span></dt><dd>Rest. Play nothing for two beats.</dd></div>
+<div><dt class="k">G/B</dt><dd>Play a G chord with B in the bass.</dd></div>
+<div><dt><span class="pill i">Key A</span></dt><dd>The key changes here. The chords after it are already written in the new key.</dd></div>
+</dl>
+</main>
+<script>
+{
+const L=[['1','(INT)',[['-----','G',6]]],['2','(1)',[['Amazing','G',6],['grace how','C',3],['sweet','G',3]]],['3','',[['the','',0],['sound','D',6],['----','G',6]]],['4','(2,4)',[['Sing it','C',3],['out','G',3],['sing it','D',3],['loud','G',3]]]];
+document.getElementById('ex').innerHTML=L.map(([n,g,w])=>`<div class="ln"><span class="n">${n}</span>${g?`<span class="g">${g}</span>`:''}${w.map(([t,c,b])=>`<span class="w"><span class="ch">${c?`${c}<span class="o">${b}</span>`:''}</span>${t}</span>`).join('')}</div>`).join('');
+}
+</script></body></html>
