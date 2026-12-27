@@ -32,25 +32,35 @@ h3{font-size:18px;font-weight:800;margin:24px 0 8px}.try{font-weight:800;margin-
 .say{margin:10px 0 0;font-weight:800;min-height:3em}.lk{display:inline-flex;align-items:center}.lk i{width:9px;height:2px;background:currentColor}
 .tl{display:flex;gap:4px;margin:0 0 3px 24px}
 </style></head><body>
-<header><div><h1>How to read this chart</h1><p>If you can count, you can play it. Four things to know.</p></div></header>
+<header><div><h1>How to read this chart</h1><p>If you can count, you can play it. Five things to know.</p></div></header>
 <main>
+<h2 id="new-song" style="margin-top:4px">1. Start with File, then New</h2>
+<p>In Chord Chart Builder, open the <b>File</b> menu and choose <b>New</b>. Fill in the details before you add the words:</p>
+<dl>
+<div><dt class="k">Title</dt><dd>Name the song.</dd></div>
+<div><dt class="k">Key</dt><dd>Choose it from the list, or play notes on the small piano until one feels like home. Then press <b>Hear the key</b> to hear its chords.</dd></div>
+<div><dt class="k">Tempo</dt><dd>Type the number, or press <b>Tap the tempo</b> along with the song and it counts for you.</dd></div>
+<div><dt class="k">Time</dt><dd>Set the time signature, like 4/4 or 3/4.</dd></div>
+</dl>
+<p style="margin-top:12px">Then press <b>Next: the lyrics</b> and add the words.</p>
+<p class="s" style="margin-bottom:30px">Only here to play from a chart? Start with <a href="#beats" style="color:inherit">number 2</a>.</p>
 <div class="chart" role="img" aria-label="A short sample chart with chords, circled beat counts, line numbers, gray navigation numbers and flow tags">
 <div class="flow"><span class="pill i">INT</span><span class="pill">VS1</span><span class="pill c">CH1</span><span class="pill">VS2</span><span class="pill c">CH2</span></div>
 <div id="ex"></div></div>
 <p class="s" style="margin-top:8px">A short sample in 3/4 time.</p>
 
-<h2 id="beats">1. The circle is how many beats</h2>
+<h2 id="beats">2. The circle is how many beats</h2>
 <p>Play the chord on the word it sits over, and hold it for the number of beats in the circle. Then play the next chord.</p>
 <div class="cnt">G<span class="o b">6</span></div>
 <div class="bt" role="img" aria-label="Count one two three, one two three"><i>1</i><i>2</i><i>3</i><i>1</i><i>2</i><i>3</i></div>
 <p>So this is a plain G chord held for six beats. In 3/4 time, that's two bars. <b>It is not a G6 chord.</b></p>
 <p class="s">The time signature is at the bottom of the chart. In 6/8 and 12/8, count the quick beats: in 12/8, a 12 is one full bar.</p>
 
-<h2 id="lines">2. Line numbers help you find your place</h2>
+<h2 id="lines">3. Line numbers help you find your place</h2>
 <p>The plain numbers down the left edge count the lines on the page. They're for rehearsal: “Let's take it from line 4.”</p>
 <p><b>They don't tell you what to play next.</b> The gray boxes do that.</p>
 
-<h2 id="gray">3. Gray boxes tell you when to play</h2>
+<h2 id="gray">4. Gray boxes tell you when to play</h2>
 <p>Play the part marked (1), then find (2), then (3), and keep going up. You may have to jump back up the page.</p>
 <dl>
 <div><dt><span class="g">(INT)</span></dt><dd>The intro. Play it first.</dd></div>
@@ -61,7 +71,7 @@ h3{font-size:18px;font-weight:800;margin:24px 0 8px}.try{font-weight:800;margin-
 <div><dt><span class="g">(@4 - 2X)</span></dt><dd>Same, but play it two times.</dd></div>
 </dl>
 
-<h2 id="flow-tags">4. Flow tags are your road map</h2>
+<h2 id="flow-tags">5. Flow tags are your road map</h2>
 <p>Flow tags are the small labels like <span class="pill">VS1</span> and <span class="pill c">CH1</span>. Each one shows up in two places:</p>
 <dl>
 <div><dt class="k">Flow row</dt><dd>Across the top of the chart. It shows the whole song from left to right, in the order you play it.</dd></div>
@@ -103,5 +113,5 @@ cl=t=>(SEC.find(s=>s[1].includes(t))||[''])[0],$=i=>document.getElementById(i);
 $('fr').innerHTML=ROW.map(([t])=>`<button type="button" class="pill ${cl(t)}" data-t="${t}" aria-pressed="false">${t}</button>`).join('');
 $('fs').innerHTML=SEC.map(([c,T,L])=>`<div class="sec" data-s="${T.join(' ')}"><div class="tg">${T.map(t=>`<span class="pill ${c}">${t}</span>`).join('')}</div>${L.map(([n,g,w])=>`<div class="ln"><span class="n">${n}</span><span class="g">${g}</span><span style="white-space:normal">${w}</span></div>`).join('')}</div>`).join('');
 const go=t=>{document.querySelectorAll('#fr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.querySelectorAll('.sec').forEach(d=>d.classList.toggle('on',d.dataset.s.split(' ').includes(t)));$('fsay').textContent=t+': '+ROW.find(r=>r[0]===t)[1]};
-$('fr').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};go('CH2')}
+$('fr').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};go('CH2');document.querySelector('a[href="#beats"]').onclick=e=>{e.preventDefault();$('beats').scrollIntoView()}}
 </script></body></html>
