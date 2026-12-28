@@ -90,9 +90,9 @@ h3{font-size:18px;font-weight:800;margin:24px 0 8px}.try{font-weight:800;margin-
 <p>Flow tags are the small labels like <span class="pill">VS1</span> and <span class="pill c">CH1</span>. Each one shows up in two places:</p>
 <dl>
 <div><dt class="k">Flow row</dt><dd>At the top right of the chart, under the title. It shows the whole song from left to right, in the order you play it.</dd></div>
-<div><dt class="k">Section</dt><dd>Beside or above the words and chords. The same tag marks the part it belongs to.</dd></div>
+<div><dt class="k">Section</dt><dd>Beside or above the words and chords. One tag marks each part.</dd></div>
 </dl>
-<p style="margin-top:12px"><b>To use them,</b> read the Flow row from left to right. For each tag, find the section with the matching tag and play it.</p>
+<p style="margin-top:12px"><b>To use them,</b> read the Flow row from left to right. For each tag, find its section and play it. When a chorus comes back, go to the same section again.</p>
 <p class="try" id="tr">Try it. Tap a flow tag in the row:</p>
 <div class="chart demo"><div class="flow" id="fr" role="group" aria-label="Flow row"></div><div id="fs"></div></div>
 <p id="fsay" class="say" role="status"></p>
@@ -101,7 +101,7 @@ h3{font-size:18px;font-weight:800;margin:24px 0 8px}.try{font-weight:800;margin-
 <div><dt><span class="pill">VS1</span></dt><dd>Verse 1. Verses are gray.</dd></div>
 <div><dt><span class="pill c">CH2</span></dt><dd>The chorus, second time through. Choruses are black.</dd></div>
 <div><dt><span class="pill i">BR</span></dt><dd>Bridge. Also in white: INT intro, SOLO, and END ending.</dd></div>
-<div><dt><span class="pill c">CH1</span> <span class="pill c">CH2</span></dt><dd>Two tags on one section. Play it each time one of them comes up in the Flow row.</dd></div>
+<div><dt><span class="pill c">CH1</span> <span class="g">(2,4)</span></dt><dd>A section carries one tag, even when it comes back. The NN next to it tells you every time to play it.</dd></div>
 <div><dt><span class="lk"><span class="pill c">CH1</span><i></i><span class="pill c">TAG1</span></span></dt><dd>A line joins them. Go straight from the chorus into the tag. ITL, an interlude, works the same way.</dd></div>
 <div><dt><span class="pill c">CH3 (MOD)</span></dt><dd>The key changes for this one. Its chords are already written in the new key.</dd></div>
 </dl>
@@ -112,13 +112,13 @@ h3{font-size:18px;font-weight:800;margin:24px 0 8px}.try{font-weight:800;margin-
 <div><dt class="k">G<span class="o">X</span></dt><dd>Hit the chord once and stop.</dd></div>
 <div><dt class="k">X<span class="o">2</span></dt><dd>Rest. Play nothing for two beats.</dd></div>
 <div><dt class="k">G/B</dt><dd>Play a G chord with B in the bass.</dd></div>
-<div><dt><span class="pill i">Key A</span></dt><dd>The key changes here. The chords after it are already written in the new key. When it starts a section, it comes first, to the left of the NN. When it starts a section, it comes first, to the left of the NN.</dd></div>
+<div><dt><span class="pill i">Key A</span></dt><dd>The key changes here. The chords after it are already written in the new key. When it starts a section, it comes first, to the left of the NN.</dd></div>
 </dl>
 </main>
 <script>
 {
 const L=[['1','(INT)',[['-----','G',6]]],['2','(1)',[['Amazing','G',6],['grace how','C',3],['sweet','G',3]]],['3','',[['the','',0],['sound','D',6],['----','G',6]]],['4','(2,4)',[['Sing it','C',3],['out','G',3],['sing it','D',3],['loud','G',3]]]];
-const TG={2:'<span class="pill">VS1</span>',4:'<span class="pill c">CH1</span><span class="pill c">CH2</span>'};
+const TG={2:'<span class="pill">VS1</span>',4:'<span class="pill c">CH1</span>'};
 document.getElementById('ex').innerHTML=L.map(([n,g,w])=>(TG[n]?`<div class="tl">${TG[n]}</div>`:'')+`<div class="ln"><span class="n">${n}</span>${g?`<span class="g">${g}</span>`:''}${w.map(([t,c,b])=>`<span class="w"><span class="ch">${c?`${c}<span class="o">${b}</span>`:''}</span>${t}</span>`).join('')}</div>`).join('');
 }
 {
@@ -134,7 +134,7 @@ const tags=i=>{const a=[];D.o.forEach((q,j)=>{if(q===i&&!a.some(x=>D.L[x]===D.L[
 if(mine){
  const facts=[D.key&&'Key of '+D.key,D.bpm&&D.bpm+' BPM',D.tm&&D.tm+' time'].filter(Boolean).join(', ');document.querySelector('header p').textContent='If you can count, you can play it. Five things to know, using your song.';
  $('smp').remove();
- $('top').innerHTML=`<p class="song"><b>${esc(D.t||'Your song')}</b>${esc(facts)}</p>`+(D.svg?`<div class="pg" id="pg">${D.svg}</div><button type="button" class="more" id="pgb" aria-expanded="false">Show the whole chart</button>`:`<div class="chart"><div class="flow" style="padding:0">${D.L.map((_,j)=>pill(j)).join('')}</div>${D.p.map((p,i)=>`<div class="ln" style="align-items:center;flex-wrap:wrap;row-gap:4px"><span class="n">${p.l}</span>${p.g?`<span class="g">${esc(p.g)}</span>`:''}<span style="display:inline-flex;gap:4px;margin-right:8px">${tags(i).map(pill).join('')}</span>${p.c?`<span class="ch">${esc(p.c)}${ring(p.b)}</span>`:''}</div>`).join('')}</div><p class="s" style="margin-top:8px">Each row is a section: the line it starts on, its gray number, its flow tags and its first chord. The words are on your printed chart.</p>`);
+ $('top').innerHTML=`<p class="song"><b>${esc(D.t||'Your song')}</b>${esc(facts)}</p>`+(D.svg?`<div class="pg" id="pg">${D.svg}</div><button type="button" class="more" id="pgb" aria-expanded="false">Show the whole chart</button>`:`<div class="chart"><div class="flow" style="padding:0">${D.L.map((_,j)=>pill(j)).join('')}</div>${D.p.map((p,i)=>`<div class="ln" style="align-items:center;flex-wrap:wrap;row-gap:4px"><span class="n">${p.l}</span>${p.g?`<span class="g">${esc(p.g)}</span>`:''}<span style="display:inline-flex;gap:4px;margin-right:8px">${tags(i).slice(0,1).map(pill).join('')}</span>${p.c?`<span class="ch">${esc(p.c)}${ring(p.b)}</span>`:''}</div>`).join('')}</div><p class="s" style="margin-top:8px">Each row is a section: the line it starts on, its gray number, its flow tag and its first chord. The words are on your printed chart.</p>`);
  $('top').style.marginBottom='34px';if(D.svg)$('pgb').onclick=()=>{const a=$('pg').classList.toggle('all');$('pgb').textContent=a?'Show less':'Show the whole chart';$('pgb').setAttribute('aria-expanded',a);if(!a)$('top').scrollIntoView()};
  /* 2: the first chord with a whole number of beats */
  const f=D.p.find(p=>!/^X/i.test(p.c)&&/^\d+$/.test(p.b)&&+p.b>1&&+p.b<17);if(f&&f.c){const b=+f.b,N=parseInt(D.tm)||4,bars=['','one full bar','two bars','three bars','four bars'],w=b%N?(b*2===N?'half a bar':''):bars[b/N]||b/N+' bars',c=esc(f.c),W=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][b]||b;
@@ -142,15 +142,15 @@ if(mine){
  /* 3 */
  const q=D.p.find(p=>p.k===3)||D.p[1]||D.p[0];$('lx').innerHTML=`On this chart they run from 1 to ${D.n}. Someone says, “Let's take it from line ${q.l},” and everyone goes straight to ${esc(nm(tags(D.p.indexOf(q))[0]))}.`;
  /* 4: every gray number on this chart */
- const G=D.p.map((p,i)=>[p,i]).filter(([p])=>p.g);if(G.length){const has=new Set,int=G.some(([p])=>p.g==='(INT)'),say=(g)=>{let t=g.slice(1,-1),x='',a='';const m=/\s*[-,]?\s*(?:(\d+)\s*[xX×]|[xX×]\s*(\d+))$/.exec(t);if(m){x=` Play it ${m[1]||m[2]} times.`;t=t.slice(0,m.index)}if(t[0]==='@'){has.add(x?'x':'a');if(/^@(\d+|INT)$/.test(t))a=t==='@INT'?'Goes right after the intro.':`“At ${t.slice(1)}.” Goes right after part ${t.slice(1)}.`;else a=`Goes right after each of these parts: ${t.slice(1).replace(/,/g,', ')}.`;return a+x}if(t==='INT'){has.add('i');return 'Play it first.'+x}const l=t.split(',').map(v=>v.trim());if(l.length===1&&/^\d+$/.test(l[0])){has.add('1');return (l[0]==='1'?(int?'Play it right after the intro.':'Play it first.'):`Play it when you get to ${l[0]}.`)+x}if(l.length===1&&/^(\d+)-(\d+)$/.test(l[0])){has.add('r');const [u,v]=l[0].split('-').map(Number);return `Play it from ${u} to ${v}: ${v-u===1?'twice':v-u+1+' times'} in a row.`+x}has.add('c');return `Play it at ${l[0]}, then come back to it at ${l.slice(1).join(' and at ')}.`+x},rows=G.map(([p,i])=>`<div><dt><span class="g">${esc(p.g)}</span></dt><dd>${tags(i).map(pill).join(' ')} <b>Line ${p.l}.</b> ${say(p.g)}</dd></div>`).join('');
+ const G=D.p.map((p,i)=>[p,i]).filter(([p])=>p.g);if(G.length){const has=new Set,int=G.some(([p])=>p.g==='(INT)'),say=(g)=>{let t=g.slice(1,-1),x='',a='';const m=/\s*[-,]?\s*(?:(\d+)\s*[xX×]|[xX×]\s*(\d+))$/.exec(t);if(m){x=` Play it ${m[1]||m[2]} times.`;t=t.slice(0,m.index)}if(t[0]==='@'){has.add(x?'x':'a');if(/^@(\d+|INT)$/.test(t))a=t==='@INT'?'Goes right after the intro.':`“At ${t.slice(1)}.” Goes right after part ${t.slice(1)}.`;else a=`Goes right after each of these parts: ${t.slice(1).replace(/,/g,', ')}.`;return a+x}if(t==='INT'){has.add('i');return 'Play it first.'+x}const l=t.split(',').map(v=>v.trim());if(l.length===1&&/^\d+$/.test(l[0])){has.add('1');return (l[0]==='1'?(int?'Play it right after the intro.':'Play it first.'):`Play it when you get to ${l[0]}.`)+x}if(l.length===1&&/^(\d+)-(\d+)$/.test(l[0])){has.add('r');const [u,v]=l[0].split('-').map(Number);return `Play it from ${u} to ${v}: ${v-u===1?'twice':v-u+1+' times'} in a row.`+x}has.add('c');return `Play it at ${l[0]}, then come back to it at ${l.slice(1).join(' and at ')}.`+x},rows=G.map(([p,i])=>`<div><dt><span class="g">${esc(p.g)}</span></dt><dd>${tags(i).slice(0,1).map(pill).join(' ')} <b>Line ${p.l}.</b> ${say(p.g)}</dd></div>`).join('');
   const rest=[...document.querySelectorAll('#gx [data-f]')].filter(d=>!'i1'.includes(d.dataset.f)&&!has.has(d.dataset.f)).map(d=>d.outerHTML).join('');$('gx').innerHTML=`<p>These are the ones on your chart:</p><dl>${rows}</dl>`+(rest?`<h3>On other charts you may also see</h3><dl>${rest}</dl>`:'')}
  $('tr').textContent='Try it with your song. Tap a flow tag in the row:'}
 /* 5: the Flow row to try */
 $('fr').innerHTML=D.L.map((t,j)=>`<button type="button" class="pill ${hue[j]}" data-j="${j}" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
-$('fs').innerHTML=D.p.map((p,i)=>`<div class="sec" data-s="${i}"><div class="tg">${tags(i).map(pill).join('')}</div><div class="ln"><span class="n">${p.l}</span>${p.g?`<span class="g">${esc(p.g)}</span>`:''}${p.w?`<span style="white-space:normal">${esc(p.w)}</span>`:p.c?`<span class="ch" style="margin-top:-2px">${esc(p.c)}${ring(p.b)}</span>`:''}</div></div>`).join('');
+$('fs').innerHTML=D.p.map((p,i)=>`<div class="sec" data-s="${i}"><div class="tg">${tags(i).slice(0,1).map(pill).join('')}</div><div class="ln"><span class="n">${p.l}</span>${p.g?`<span class="g">${esc(p.g)}</span>`:''}${p.w?`<span style="white-space:normal">${esc(p.w)}</span>`:p.c?`<span class="ch" style="margin-top:-2px">${esc(p.c)}${ring(p.b)}</span>`:''}</div></div>`).join('');
 /* the two pictures: the same few lines of the chart, once with the Line Numbers lit and once with the NN lit */
 const pk=D.p.map((p,i)=>[p,i]).filter(([p])=>p.g),big=pk.find(([p])=>/,/.test(p.g)),R4=pk.slice(0,4);if(big&&!R4.includes(big))R4[R4.length-1]=big;
-const fig=(el,k,tag,cap)=>{if(!R4.length)return;$(el).innerHTML=`<div class="chart fig ${k}" role="img" aria-label="${cap}"><div class="cl"><b>${tag}</b><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1v17M5 12l7 8 7-8"/></svg></div>${R4.map(([p,i])=>`<div class="ln"><span class="n">${p.l}</span><span class="g">${esc(p.g)}</span><span class="tx">${p.w?esc(p.w):p.c?`<span class="ch">${esc(p.c)}${ring(p.b)}</span>`:tags(i).map(pill).join(' ')}</span></div>`).join('')}</div>`};
+const fig=(el,k,tag,cap)=>{if(!R4.length)return;$(el).innerHTML=`<div class="chart fig ${k}" role="img" aria-label="${cap}"><div class="cl"><b>${tag}</b><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1v17M5 12l7 8 7-8"/></svg></div>${R4.map(([p,i])=>`<div class="ln"><span class="n">${p.l}</span><span class="g">${esc(p.g)}</span><span class="tx">${p.w?esc(p.w):p.c?`<span class="ch">${esc(p.c)}${ring(p.b)}</span>`:tags(i).slice(0,1).map(pill).join(' ')}</span></div>`).join('')}</div>`};
 /* the Line Numbers where they really stand, with an arrow to each one: cut from the song's own page when it is here, else from the sample */
 const cap='Part of a chart, with an arrow pointing to the Line Number at the start of each line',ar='<svg class="ar" viewBox="0 0 34 14" aria-hidden="true"><path d="M2 7h28M23 1.500 30 7l-7 5.500"/></svg>';
 if(D.svg&&D.ln&&D.ln.length>1){const n=D.ln,y0=n[0][1]-17,y1=n[n.length-1][1]+n[n.length-1][3]+2.5,x0=n[0][0],mk=n.map(h=>`<rect x="${h[0]+1}" y="${h[1]-.5}" width="17" height="${h[3]+1}" rx="3" fill="#ffd84a"/>`).join(''),aw=n.map(h=>{const y=h[1]+h[3]/2;return `<path d="M${x0-40} ${y}H${x0-4}M${x0-11} ${y-5}L${x0-4} ${y}L${x0-11} ${y+5}" fill="none" stroke="#b3123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
